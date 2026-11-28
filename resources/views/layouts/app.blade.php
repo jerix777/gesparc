@@ -42,6 +42,7 @@
           {!! $nav('admin.users.index', '⚿', 'Comptes et mots de passe', 'admin.users.*') !!}
           {!! $nav('admin.services.index', '▧', 'Services', 'admin.services.*') !!}
         @endcan
+        @can('data.exchange'){!! $nav('admin.donnees.index', '⇅', 'Import / Export', 'admin.donnees.*') !!}@endcan
         @can('settings.manage'){!! $nav('admin.settings.edit', '⚙', 'Paramètres', 'admin.settings.*') !!}@endcan
       @endcanany
     </nav>

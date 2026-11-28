@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\DonneesController;
 use App\Http\Controllers\Admin\InstitutionController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\SettingsController;
@@ -102,5 +103,9 @@ Route::middleware('auth')->group(function () {
         Route::delete('services/{service}', [ServiceController::class, 'destroy'])->name('services.destroy');
         Route::get('parametres', [SettingsController::class, 'edit'])->name('settings.edit');
         Route::put('parametres', [SettingsController::class, 'update'])->name('settings.update');
+        Route::get('import-export', [DonneesController::class, 'index'])->name('donnees.index');
+        Route::get('export/{type}', [DonneesController::class, 'export'])->name('donnees.export');
+        Route::post('import/{type}', [DonneesController::class, 'preview'])->name('donnees.preview');
+        Route::post('import/{type}/confirmer', [DonneesController::class, 'confirm'])->name('donnees.confirm');
     });
 });
