@@ -2,13 +2,17 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\SansEspaces;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Institution extends Model
 {
-    use HasFactory;
+    use HasFactory, SansEspaces;
+
+    /** Enregistré sans espaces (trait SansEspaces). */
+    protected array $sansEspaces = ['telephone'];
 
     protected $fillable = ['code', 'nom', 'categorie', 'ville', 'telephone', 'active', 'app_sigle', 'app_nom'];
 

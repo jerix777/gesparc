@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\Institution;
+use App\Support\Espaces;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
@@ -54,6 +55,7 @@ class InstitutionController extends Controller
 
     private function validated(Request $request, ?Institution $institution = null): array
     {
+        Espaces::normaliser($request, 'telephone');
         $data = $request->validate([
             'code' => ['required', 'alpha_dash', 'max:20', Rule::unique('institutions')->ignore($institution?->id)],
             'nom' => ['required', 'string', 'max:255'],

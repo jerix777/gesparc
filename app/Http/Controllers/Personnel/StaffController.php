@@ -10,6 +10,7 @@ use App\Models\Staff;
 use App\Models\StaffCategory;
 use App\Models\User;
 use App\Services\Personnel\Authority;
+use App\Support\Espaces;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
@@ -166,6 +167,7 @@ class StaffController extends Controller
     private function validated(Request $request, ?Staff $staff = null): array
     {
         $institution = $staff?->institution_id ?? $request->user()->institution_id;
+        Espaces::normaliser($request, 'matricule', 'telephone'); // unicité vérifiée sur la valeur enregistrée
 
         return $request->validate([
             'nom' => ['required', 'string', 'max:120'],

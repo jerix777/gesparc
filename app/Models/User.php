@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\Role;
+use App\Models\Concerns\SansEspaces;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -15,7 +16,10 @@ use Laravel\Sanctum\HasApiTokens;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasApiTokens, HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable, SansEspaces;
+
+    /** Enregistré sans espaces (trait SansEspaces). */
+    protected array $sansEspaces = ['matricule'];
 
     protected $fillable = [
         'institution_id', 'service_id', 'name', 'email', 'password', 'matricule', 'fonction', 'bureau', 'role', 'active', 'must_change_password',
