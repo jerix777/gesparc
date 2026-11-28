@@ -40,6 +40,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('incidents.manage', $roles(R::Informaticien));
         Gate::define('users.manage', $roles(R::AdminInstitution, R::AdminNational));
         Gate::define('institutions.manage', $roles(R::AdminNational));
+        Gate::define('data.exchange', $roles(R::AdminInstitution, R::AdminNational)); // Administration > Import / Export
         // Administration > Paramètres (nom de l'application) : niveau national, ou sa juridiction pour son
         // administrateur et son président (fonction d'autorité « chef » de la fiche).
         Gate::define('settings.manage', fn (User $u) => $u->hasRole(R::AdminNational)
