@@ -39,7 +39,12 @@ input[type=checkbox],input[type=radio]{accent-color:var(--o)}
 
 /* Structure : menu latéral vert + contenu */
 .app{display:grid;grid-template-columns:268px 1fr;min-height:100vh}
-.side{position:sticky;top:0;height:100vh;overflow-y:auto;color:#fff;padding:24px 14px 18px;display:flex;flex-direction:column;background:radial-gradient(420px 260px at 0 0,rgba(255,255,255,.14),transparent 70%),linear-gradient(170deg,#006B42 0%,#008753 100%);box-shadow:6px 0 30px rgba(0,107,66,.28);z-index:2}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;color:#fff;padding:24px 14px 18px;display:flex;flex-direction:column;background:radial-gradient(420px 260px at 0 0,rgba(255,255,255,.14),transparent 70%),linear-gradient(170deg,#006B42 0%,#008753 100%);box-shadow:6px 0 30px rgba(0,107,66,.28);z-index:2;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent}
+/* Ascenseur fin du menu (Chrome, Edge, Safari ; Firefox : scrollbar-width ci-dessus) */
+.side::-webkit-scrollbar,.nav::-webkit-scrollbar{width:5px;height:5px}
+.side::-webkit-scrollbar-track,.nav::-webkit-scrollbar-track{background:transparent}
+.side::-webkit-scrollbar-thumb,.nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.3);border-radius:5px}
+.side::-webkit-scrollbar-thumb:hover,.nav::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.55)}
 .brand{display:block;padding:0 8px 20px;margin-bottom:14px;border-bottom:1px solid rgba(255,255,255,.25);text-decoration:none;color:#fff}
 .brand .emblem{margin-bottom:14px}
 .brand b{display:block;font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.2;color:#fff}
@@ -209,7 +214,7 @@ code{background:var(--ol);color:var(--oc);padding:1px 6px;border-radius:6px;font
   .side{position:static;height:auto;padding:14px 12px}
   .brand{display:flex;align-items:center;gap:12px;padding:0 4px 12px;margin-bottom:10px}
   .brand .emblem{margin:0;width:42px;height:42px}
-  .nav{display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}
+  .nav{display:flex;overflow-x:auto;gap:6px;padding-bottom:4px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent}
   .nav a{white-space:nowrap;margin:0;background:rgba(255,255,255,.16)}
   .nav a.active:before{display:none}
   .nav .group,.sidefoot{display:none}

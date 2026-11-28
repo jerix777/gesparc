@@ -10,7 +10,7 @@ class Institution extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['code', 'nom', 'categorie', 'ville', 'telephone', 'active'];
+    protected $fillable = ['code', 'nom', 'categorie', 'ville', 'telephone', 'active', 'app_sigle', 'app_nom'];
 
     protected $casts = ['active' => 'boolean'];
 

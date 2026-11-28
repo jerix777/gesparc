@@ -26,14 +26,16 @@ class SigaciMessage extends Notification
 
     public function toMail(object $notifiable): MailMessage
     {
+        // Nom de l'application de la juridiction du destinataire (envoi hors requête : file d'attente, tâche planifiée).
+        $b = \App\Models\Setting::branding($notifiable->institution ?? null);
         $mail = (new MailMessage)
-            ->subject('['.config('sigaci.sigle').'] '.$this->subject)
+            ->subject('['.$b['sigle'].'] '.$this->subject)
             ->greeting('Bonjour '.$notifiable->name.',');
         foreach ($this->lines as $line) {
             $mail->line($line);
         }
 
         return $mail->action($this->actionText, $this->actionUrl)
-            ->salutation('— '.config('sigaci.sigle').', '.config('sigaci.nom')."\nMessage automatique, merci de ne pas y répondre.");
+            ->salutation('— '.$b['sigle'].', '.$b['nom']."\nMessage automatique, merci de ne pas y répondre.");
     }
 }
