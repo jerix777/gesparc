@@ -8,6 +8,7 @@ use App\Models\AuditLog;
 use App\Models\Institution;
 use App\Models\Service;
 use App\Models\User;
+use App\Support\Espaces;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
@@ -101,10 +102,11 @@ class UserController extends Controller
         $national = $me->hasRole(Role::AdminNational);
         $allowedRoles = array_map(fn (Role $r) => $r->value, $national ? Role::cases() : Role::assignableByInstitutionAdmin());
 
+        Espaces::normaliser($request, 'matricule');
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', Rule::unique('users')->ignore($user?->id)],
-            'matricule' => ['nullable', 'string', 'max:30'],
+            'matricule' => ['nullable', 'string', 'max:30', Rule::unique('users')->ignore($user?->id)],
             'fonction' => ['nullable', 'string', 'max:100'],
             'bureau' => ['nullable', 'string', 'max:50'],
             'role' => ['required', Rule::in($allowedRoles)],

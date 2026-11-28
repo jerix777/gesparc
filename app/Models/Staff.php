@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\Position;
 use App\Models\Concerns\BelongsToInstitution;
+use App\Models\Concerns\SansEspaces;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -12,7 +13,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 /** Fiche du personnel ; le compte utilisateur y est rattaché quand l'agent en a un. */
 class Staff extends Model
 {
-    use BelongsToInstitution;
+    use BelongsToInstitution, SansEspaces;
+
+    /** Enregistrés sans espaces (trait SansEspaces). */
+    protected array $sansEspaces = ['matricule', 'telephone'];
 
     protected $table = 'staff';
 
