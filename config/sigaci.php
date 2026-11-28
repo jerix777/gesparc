@@ -10,7 +10,8 @@ return [
     'tutelle' => env('SIGACI_TUTELLE', "Ministère de la Justice et des Droits de l'Homme"),
 
     // Bandeau « Information » qui défile en haut des pages (laisser vide pour le masquer).
-    'information' => env('SIGACI_INFORMATION', "Bienvenue sur :sigle !Toutes les démarches administratives internes se font désormais en ligne : demandes de matériel, pannes, absences et vacances judiciaires."),
+    // :bienvenue devient « Bienvenue au <nom de la juridiction> ! » (« Bienvenue sur <nom de l'application> ! » au niveau national).
+    'information' => env('SIGACI_INFORMATION', ":bienvenue Toutes les démarches administratives internes se font désormais en ligne : demandes de matériel, pannes, absences et vacances judiciaires."),
 
     // Courriels automatiques (nouvelle demande, décision, panne, réforme à valider, stock bas).
     'notifications' => (bool) env('SIGACI_NOTIFICATIONS', true),

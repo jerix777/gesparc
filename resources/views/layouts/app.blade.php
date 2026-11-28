@@ -35,13 +35,15 @@
         {!! $nav('personnel.staff.index', '▤', 'Répertoire du personnel', 'personnel.staff.*') !!}
         @can('personnel.configure'){!! $nav('personnel.settings', '⚙', 'Paramétrage', 'personnel.settings') !!}@endcan
       @endcan
-      @can('users.manage')
+      @canany(['users.manage', 'settings.manage'])
         <div class="group">Administration</div>
         @can('institutions.manage'){!! $nav('admin.institutions.index', '▥', 'Institutions', 'admin.institutions.*') !!}@endcan
-        {!! $nav('admin.users.index', '⚿', 'Comptes et mots de passe', 'admin.users.*') !!}
-        {!! $nav('admin.services.index', '▧', 'Services', 'admin.services.*') !!}
+        @can('users.manage')
+          {!! $nav('admin.users.index', '⚿', 'Comptes et mots de passe', 'admin.users.*') !!}
+          {!! $nav('admin.services.index', '▧', 'Services', 'admin.services.*') !!}
+        @endcan
         @can('settings.manage'){!! $nav('admin.settings.edit', '⚙', 'Paramètres', 'admin.settings.*') !!}@endcan
-      @endcan
+      @endcanany
     </nav>
     <div class="sidefoot"><b>{{ config('sigaci.sigle') }}</b><br>{{ config('sigaci.nom') }}</div>
   </aside>

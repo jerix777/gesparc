@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Enums\Position;
 use App\Enums\Role as R;
 use App\Models\Setting;
 use App\Models\Staff;
@@ -39,7 +40,10 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('incidents.manage', $roles(R::Informaticien));
         Gate::define('users.manage', $roles(R::AdminInstitution, R::AdminNational));
         Gate::define('institutions.manage', $roles(R::AdminNational));
-        Gate::define('settings.manage', $roles(R::AdminNational)); // Administration > Paramètres (nom de l'application)
+        // Administration > Paramètres (nom de l'application) : niveau national, ou sa juridiction pour son
+        // administrateur et son président (fonction d'autorité « chef » de la fiche).
+        Gate::define('settings.manage', fn (User $u) => $u->hasRole(R::AdminNational)
+            || ($u->institution_id !== null && ($u->hasRole(R::AdminInstitution) || Authority::holds($u, Position::Chef))));
         // Module Personnel : rôle SIGACI + fonctions d'autorité de la fiche (App\Services\Personnel\Authority).
         Gate::define('personnel.view', fn (User $u) => Authority::canView($u));
         Gate::define('personnel.create', fn (User $u) => Authority::canCreate($u));
